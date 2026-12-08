@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- HISTORIA Y MISIÓN/VISIÓN -->
+    <section class="row g-4 align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="section-title mb-3">Nuestra Historia</h1>
+            <p>Fundado en 2018, <strong>Centro Deportivo Élite</strong> nació con el propósito de democratizar el entrenamiento de alto rendimiento, ofreciendo un espacio donde tanto principiantes como atletas competitivos encuentren respaldo profesional.</p>
+            <div class="row g-3 mt-2">
+                <div class="col-sm-6">
+                    <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                        <h5 class="text-primary fw-bold"><i class="bi bi-bullseye me-2"></i>Misión</h5>
+                        <p class="small mb-0">Fomentar hábitos saludables y potenciar el rendimiento físico mediante programas deportivos integrales.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 border rounded-3 bg-body-tertiary h-100">
+                        <h5 class="text-primary fw-bold"><i class="bi bi-eye me-2"></i>Visión</h5>
+                        <p class="small mb-0">Ser el centro deportivo referente a nivel regional por nuestra excelencia metodológica e innovación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow" alt="Equipo entrenando en el gimnasio">
+        </div>
+    </section>
+
+    <!-- EQUIPO DOCENTE / ENTRENADORES -->
+    <section class="mb-5">
+        <h2 class="section-title text-center mb-4">Nuestro Equipo de Entrenadores</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="card h-100 custom-card text-center shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=500&h=350&q=80" class="card-img-top object-fit-cover" alt="Lic. Marcos Silva - Entrenador Funcional">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Lic. Marcos Silva</h5>
+                        <p class="text-primary small fw-semibold">Especialista en Entrenamiento Funcional</p>
+                        <p class="card-text small">Licenciado en Ciencias del Deporte con 10 años de experiencia en preparación física.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 custom-card text-center shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=500&h=350&q=80" class="card-img-top object-fit-cover" alt="Lic. Sofía Paredes - Instructora de Natación">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Lic. Sofía Paredes</h5>
+                        <p class="text-primary small fw-semibold">Entrenadora Jefe de Natación</p>
+                        <p class="card-text small">Ex nadadora olímpica nacional y certificada en biomecánica acuática.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 custom-card text-center shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&h=350&q=80" class="card-img-top object-fit-cover" alt="Dra. Elena Vargas - Nutricionista Deportiva">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Dra. Elena Vargas</h5>
+                        <p class="text-primary small fw-semibold">Nutricionista Deportiva</p>
+                        <p class="card-text small">Especialista en antropometría ISAK y suplementación basada en evidencia.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA CON CSS GRID (Punto E - Extras) -->
+    <section>
+        <h2 class="section-title text-center mb-4">Galería de Clases e Instalaciones</h2>
+        <div class="galeria-grid">
+            <figure class="galeria-item m-0">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=600&q=80" alt="Sala de pesas libres">
+            </figure>
+            <figure class="galeria-item m-0">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80" alt="Clase de estiramiento y movilidad">
+            </figure>
+            <figure class="galeria-item m-0">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" alt="Entrenamiento con kettlebells">
+            </figure>
+            <figure class="galeria-item m-0">
+                <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80" alt="Competencia de natación">
+            </figure>
+        </div>
+    </section>
+</div>
+{% endblock %}

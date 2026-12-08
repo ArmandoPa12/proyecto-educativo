@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="section-title mb-2">Laboratorio de Inputs HTML5 + SQLite</h1>
+    <p class="text-body-secondary mb-4">Formulario de prueba completo conectado a la tabla <code>usuarios</code>.</p>
+
+    <!-- FORMULARIO CON TODOS LOS TIPOS DE INPUTS -->
+    <div class="card shadow-sm border-0 p-4 mb-5">
+        <form action="{{ url_for('user.gestionar_usuarios') }}" method="POST" enctype="multipart/form-data">
+            <div class="row g-3">
+                <!-- text -->
+                <div class="col-md-4">
+                    <label for="nombre_completo" class="form-label">Nombre Completo (text) *</label>
+                    <input type="text" class="form-control" id="nombre_completo" name="nombre_completo" required>
+                </div>
+                <!-- email -->
+                <div class="col-md-4">
+                    <label for="email" class="form-label">Email (email) *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <!-- password -->
+                <div class="col-md-4">
+                    <label for="password" class="form-label">Contraseña (password) *</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <!-- tel -->
+                <div class="col-md-4">
+                    <label for="telefono" class="form-label">Teléfono (tel)</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="+591 70000000">
+                </div>
+                <!-- url -->
+                <div class="col-md-4">
+                    <label for="sitio_web" class="form-label">Sitio Web / Perfil (url)</label>
+                    <input type="url" class="form-control" id="sitio_web" name="sitio_web" placeholder="https://...">
+                </div>
+                <!-- number -->
+                <div class="col-md-4">
+                    <label for="edad" class="form-label">Edad (number)</label>
+                    <input type="number" class="form-control" id="edad" name="edad" min="10" max="100" value="20">
+                </div>
+
+                <!-- date -->
+                <div class="col-md-3">
+                    <label for="fecha_nacimiento" class="form-label">Nacimiento (date)</label>
+                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento">
+                </div>
+                <!-- time -->
+                <div class="col-md-3">
+                    <label for="hora_preferida" class="form-label">Hora Entreno (time)</label>
+                    <input type="time" class="form-control" id="hora_preferida" name="hora_preferida">
+                </div>
+                <!-- range -->
+                <div class="col-md-4">
+                    <label for="nivel_experiencia" class="form-label">Nivel Físico 1-10 (range)</label>
+                    <input type="range" class="form-range" id="nivel_experiencia" name="nivel_experiencia" min="1" max="10" value="5">
+                </div>
+                <!-- color -->
+                <div class="col-md-2">
+                    <label for="color_favorito" class="form-label">Color (color)</label>
+                    <input type="color" class="form-control form-control-color w-100" id="color_favorito" name="color_favorito" value="#0d6efd">
+                </div>
+
+                <!-- select -->
+                <div class="col-md-4">
+                    <label for="rol" class="form-label">Rol en el Centro (select) *</label>
+                    <select class="form-select" id="rol" name="rol" required>
+                        <option value="atleta">Atleta / Socio</option>
+                        <option value="entrenador">Entrenador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <!-- radio -->
+                <div class="col-md-4">
+                    <label class="form-label d-block">Género (radio)</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="genero" id="genM" value="M" checked>
+                        <label class="form-check-label" for="genM">Masculino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="genero" id="genF" value="F">
+                        <label class="form-check-label" for="genF">Femenino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="genero" id="genO" value="Otro">
+                        <label class="form-check-label" for="genO">Otro</label>
+                    </div>
+                </div>
+
+                <!-- file -->
+                <div class="col-md-4">
+                    <label for="avatar" class="form-label">Foto de Perfil (file)</label>
+                    <input class="form-control" type="file" id="avatar" name="avatar" accept="image/*">
+                </div>
+
+                <!-- textarea -->
+                <div class="col-12">
+                    <label for="biografia" class="form-label">Objetivos Deportivos / Biografía (textarea)</label>
+                    <textarea class="form-control" id="biografia" name="biografia" rows="2"></textarea>
+                </div>
+
+                <!-- checkboxes -->
+                <div class="col-12 d-flex gap-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="acepta_terminos" name="acepta_terminos" required checked>
+                        <label class="form-check-label" for="acepta_terminos">Acepto términos y condiciones (checkbox) *</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="recibir_boletin" name="recibir_boletin">
+                        <label class="form-check-label" for="recibir_boletin">Suscribirme al boletín deportivo (checkbox)</label>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="bi bi-database-add me-2"></i>Guardar Usuario en SQLite
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLA DE REGISTROS CONSUMIDOS DESDE SQLITE -->
+    <h3 class="mb-3">Usuarios Registrados en Base de Datos ({{ usuarios|length }})</h3>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle border">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Color</th>
+                    <th>Nombre</th>
+                    <th>Email / Tel</th>
+                    <th>Rol / Género</th>
+                    <th>Edad / Nivel</th>
+                    <th>Nacimiento / Hora</th>
+                    <th>Boletín</th>
+                    <th>Archivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td>{{ u['id'] }}</td>
+                    <td>
+                        <span class="d-inline-block rounded-circle border" style="width: 22px; height: 22px; background-color: {{ u['color_favorito'] }};"></span>
+                    </td>
+                    <td class="fw-semibold">{{ u['nombre_completo'] }}</td>
+                    <td>
+                        <div>{{ u['email'] }}</div>
+                        <small class="text-body-secondary">{{ u['telefono'] or '-' }}</small>
+                    </td>
+                    <td>
+                        <span class="badge bg-primary">{{ u['rol'] }}</span>
+                        <span class="badge bg-secondary">{{ u['genero'] }}</span>
+                    </td>
+                    <td>{{ u['edad'] }} años (Nivel {{ u['nivel_experiencia'] }}/10)</td>
+                    <td>
+                        <div>{{ u['fecha_nacimiento'] or '-' }}</div>
+                        <small class="text-body-secondary">{{ u['hora_preferida'] or '-' }}</small>
+                    </td>
+                    <td>{{ 'Sí' if u['recibir_boletin'] == 1 else 'No' }}</td>
+                    <td><code>{{ u['avatar_ruta'] }}</code></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

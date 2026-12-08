@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="section-title text-center mb-4">Contáctanos</h1>
+
+    <div class="row g-5">
+        <!-- FORMULARIO FUNCIONAL -->
+        <section class="col-lg-7">
+            <div class="card shadow-sm border-0 p-4">
+                <h4 class="mb-3">Envíanos un mensaje</h4>
+                <form action="{{ url_for('contact.contacto') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre Completo *</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" required minlength="3" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Correo Electrónico *</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label">Teléfono / WhatsApp *</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" required pattern="[0-9+\s-]{7,15}" placeholder="+591 70000000">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="mensaje" class="form-label">Mensaje o Consulta *</label>
+                        <textarea class="form-control" id="mensaje" name="mensaje" rows="4" required minlength="10" placeholder="Escribe tu consulta sobre horarios o planes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-send me-2"></i>Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ASIDE: INFORMACIÓN Y GOOGLE MAPS -->
+        <aside class="col-lg-5">
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h4 class="mb-3">Información del Centro</h4>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Av. Principal #450, Zona Norte</li>
+                    <li class="mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>+591 (3) 345-6789</li>
+                    <li class="mb-2"><i class="bi bi-envelope-fill text-primary me-2"></i>info@centrodeportivo.edu</li>
+                    <li><i class="bi bi-clock-fill text-primary me-2"></i>Lunes a Sábado: 06:00 - 22:00</li>
+                </ul>
+            </div>
+
+            <!-- Mapa Embebido -->
+            <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.137645071204!2d-63.182126!3d-17.783327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ3JzAwLjAiUyA2M8KwMTAnNTUuNyJX!5e0!3m2!1ses!2sbo!4v1700000000000" 
+                    style="border:0;" allowfullscreen="" loading="lazy" title="Ubicación del Centro Deportivo">
+                </iframe>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

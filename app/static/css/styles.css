@@ -1,0 +1,110 @@
+/* 1. Sobrescritura de variables de Bootstrap 5 */
+:root {
+    --bs-primary: #0066cc;
+    --bs-primary-rgb: 0, 102, 204;
+    --accent-sport: #ff5722;
+}
+
+/* 2. Modelo de caja global */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* 3. Hero Section con Flexbox */
+.hero-section {
+    min-height: 65vh;
+    background: linear-gradient(rgba(10, 25, 47, 0.75), rgba(10, 25, 47, 0.85)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+/* 4. Pseudo-elementos (::after) en títulos */
+.section-title {
+    position: relative;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-sport);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.section-title.text-center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 5. Pseudo-clases (:hover, :focus, :nth-child) */
+.custom-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-sport);
+    box-shadow: 0 0 0 0.25rem rgba(255, 87, 34, 0.25);
+}
+
+.tabla-horarios tbody tr:nth-child(even) {
+    background-color: rgba(0, 102, 204, 0.05);
+}
+
+/* 6. Galería con CSS Grid */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.galeria-item img:hover {
+    transform: scale(1.03);
+}
+
+/* 7. Animaciones con @keyframes */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* 8. Media Queries (Tablet y Móvil) */
+@media (max-width: 992px) {
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-section {
+        min-height: 50vh;
+    }
+}
